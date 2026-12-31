@@ -284,8 +284,8 @@ def upsert_marked_document(
             destination.write_text(updated, encoding="utf-8")
         return SyncAction("update", destination, "Updated CodeBeauty block in place")
 
-    separator = "\n\n" if existing.endswith("\n") else "\n\n"
-    updated = existing.rstrip() + separator + marked_block
+    trimmed = existing.rstrip()
+    updated = f"{trimmed}\n\n{marked_block}" if trimmed else marked_block
     if not dry_run:
         destination.write_text(updated, encoding="utf-8")
     return SyncAction("append", destination, "Appended CodeBeauty block preserving existing rules")
@@ -464,7 +464,7 @@ def audit_project(target_dir: Path) -> tuple[list[str], list[AuditItem]]:
                 message=(
                     "Ruff configuration detected."
                     if has_ruff
-                    else "Missing Ruff config. Add `toolchains/python/pyproject.ruff.toml`."
+                    else "Missing Ruff config. Add `toolchains/python/ruff.toml`."
                 ),
             )
         )
