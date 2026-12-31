@@ -1,0 +1,1 @@
+"""CodeBeauty CLI package."""

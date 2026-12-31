@@ -1,0 +1,23 @@
+---
+description: CodeBeauty Frontend coding standards distilled from Google TypeScript, Airbnb JS/React, and Alibaba F2E Spec.
+globs:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.js"
+  - "**/*.jsx"
+  - "**/*.mjs"
+  - "**/*.cjs"
+  - "**/*.vue"
+  - "**/*.html"
+  - "**/*.css"
+  - "**/*.scss"
+alwaysApply: false
+---
+
+# CodeBeauty Frontend Rules (Google TS + Airbnb + Alibaba F2E)
+
+- **Modern JS & Immutability**: Default to `const`, use `let` only when reassigned, never `var`. Always use `===` / `!==`. Prefer immutable updates and named exports; use `import type` for type-only imports.
+- **Strict TypeScript**: Avoid `any` and `@ts-ignore`; narrow external inputs from `unknown` with type guards or schema validators. Prefer `interface` for object shapes and discriminated unions over conflicting optional boolean flags. Use `T[]` / `readonly T[]` for simple array types and `Array<T>` for complex union/function element types.
+- **React & Hooks**: Keep components focused (<= 150–200 lines) and extract reusable stateful logic into `useXxx` custom hooks. Name callback props `onXxx` and internal handlers `handleXxx`. Never store values in `useState` + `useEffect` when they can be derived directly. Use stable domain IDs for list `key` and avoid `{items.length && ...}` rendering `0`.
+- **HTML/CSS & Accessibility**: Prefer semantic HTML (`<nav>`, `<main>`, `<button type="button">`) over nested `<div>`s with click handlers. Keep CSS selectors flat (<= 3 levels), use design tokens, avoid `!important`, and extract repeated long Tailwind utility chains into reusable UI components. Handle loading, empty, and error UI states cleanly.
+- **Verification**: Run `tsc --noEmit`, formatter/linter (`biome check` or `eslint` + `prettier`), and tests before finishing.

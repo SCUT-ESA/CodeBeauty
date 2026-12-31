@@ -1,0 +1,13 @@
+// CodeBeauty Java Spotless Snippet (Gradle Groovy DSL)
+// Add `id 'com.diffplug.spotless' version '6.25.0'` to plugins {} and apply this block.
+// Run `./gradlew spotlessApply` to auto-format and `./gradlew spotlessCheck` in CI.
+
+spotless {
+    java {
+        target 'src/**/*.java'
+        palantirJavaFormat('2.50.0')
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}

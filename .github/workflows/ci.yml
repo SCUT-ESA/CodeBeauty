@@ -1,0 +1,34 @@
+name: CodeBeauty CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ruff for Python style check
+        run: pip install ruff
+
+      - name: Run Ruff lint and format checks
+        run: |
+          ruff check cli tests
+          ruff check --config toolchains/python/ruff.toml cli tests
+          ruff format --check cli tests
+
+      - name: Validate rules, adapters, prompts, and toolchain configs
+        run: python cli/codebeauty.py validate
+
+      - name: Run CLI unit tests
+        run: python -m unittest discover -s tests -v

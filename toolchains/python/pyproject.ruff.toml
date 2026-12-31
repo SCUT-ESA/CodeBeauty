@@ -1,0 +1,53 @@
+# CodeBeauty Python Toolchain Preset (Google Python Style Guide aligned)
+# Merge these sections into your project's `pyproject.toml`.
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort (import sorting)
+    "N",    # pep8-naming
+    "D",    # pydocstyle (Google docstrings)
+    "UP",   # pyupgrade (modern Python syntax)
+    "B",    # flake8-bugbear (mutable defaults, common bugs)
+    "SIM",  # flake8-simplify (flatten control flow)
+    "C90",  # mccabe complexity
+    "RUF",  # Ruff-specific rules
+    "LOG",  # logging best practices
+    "G",    # flake8-logging-format (lazy % formatting)
+    "T20",  # flake8-print (flag stray print in library code)
+]
+ignore = [
+    "D100",   # Missing docstring in public module (enable for libraries if desired)
+    "D104",   # Missing docstring in public package
+    "RUF001", # Allow full-width Chinese punctuation in strings
+    "RUF002", # Allow full-width Chinese punctuation in docstrings
+    "RUF003", # Allow full-width Chinese punctuation in comments
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["D", "T20"]
+"cli/**/*.py" = ["T20"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.pyright]
+typeCheckingMode = "standard"
+pythonVersion = "3.11"
+reportUnusedImport = true
+reportUnusedVariable = true
+reportUnnecessaryComparison = true

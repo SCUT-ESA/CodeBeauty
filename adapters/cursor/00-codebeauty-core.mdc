@@ -1,0 +1,13 @@
+---
+description: CodeBeauty core readability rules for all files (flat control flow, small functions, clear naming, Why-not-What comments, explicit error handling, verification loop).
+alwaysApply: true
+---
+
+# CodeBeauty Core Readability Rules
+
+- **Flat Control Flow**: Prefer guard clauses and early returns. Keep conditional nesting at 3 levels or fewer.
+- **Focused Functions**: Keep functions focused on a single responsibility (target <= 40–60 lines). Group more than 3 positional arguments into a named struct, dataclass, DTO, or options object.
+- **Intention-Revealing Names**: Avoid vague identifiers (`data`, `info`, `temp`, `res2`, `flag`). Use positive boolean names (`isValid`, `hasPermission`). Extract magic numbers and status codes into named constants or enums.
+- **Why-Not-What Comments**: Do not narrate obvious code line-by-line. Document *why* for non-obvious business constraints or trade-offs, and write clean public API docs (Javadoc / Google Docstring / JSDoc). Delete dead commented-out code.
+- **Explicit Error Handling**: Never swallow exceptions silently (no empty `catch`, no bare `except:`). Fail fast on invalid inputs and preserve context when logging or rethrowing.
+- **Plan & Verify**: Define module boundaries and types before writing large changes. Always run the project formatter, linter, type checker, and tests before finishing.

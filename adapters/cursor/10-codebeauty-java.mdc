@@ -1,0 +1,15 @@
+---
+description: CodeBeauty Java coding standards distilled from Alibaba Java Coding Guidelines (Huangshan Edition).
+globs:
+  - "**/*.java"
+alwaysApply: false
+---
+
+# CodeBeauty Java Rules (Alibaba Huangshan Edition)
+
+- **Naming**: `UpperCamelCase` classes (keep DO/BO/DTO/VO/POJO uppercase), `lowerCamelCase` methods/vars, `UPPER_SNAKE_CASE` constants. Prefix abstract classes with `Abstract`/`Base`, exceptions with `Exception`, tests with `*Test`. Never prefix POJO booleans with `is`.
+- **OOP & Null Safety**: Always annotate overrides with `@Override`. Compare boxed primitives and strings with `Objects.equals` (never `==`). Use `BigDecimal.valueOf` or `new BigDecimal(String)` for exact decimals and compare via `compareTo`. Return empty collections instead of `null`; do not use `Optional` for fields or method parameters. Use `java.time` instead of shared `SimpleDateFormat`.
+- **Collections**: Iterate maps with `entrySet()` / `forEach`. Never call `remove`/`add` on a collection inside `foreach`; use `Iterator.remove()` or `removeIf`. Copy `Arrays.asList` and `subList` views before mutating. Provide a merge function in `Collectors.toMap`.
+- **Concurrency**: Never create thread pools via `Executors`; configure `ThreadPoolExecutor` explicitly with bounded queues and meaningful thread names. Always call `ThreadLocal.remove()` in `finally`.
+- **Exceptions, Logging & SQL**: Never return from `finally`, never write empty `catch`. Use SLF4J placeholders `{}` (never `System.out` or `printStackTrace`) and log both context parameters and the exception stack trace. Avoid `SELECT *` and keep `@Transactional` scopes free of remote RPC calls.
+- **Verification**: Run tests plus Checkstyle/Spotless/P3C checks before finishing.
